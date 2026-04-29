@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Discord Community Finder — Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Settings</h1>
+
+      <section>
+        <label for="maxPages">Default search depth (pages)</label>
+        <input id="maxPages" type="number" min="1" max="10" />
+      </section>
+
+      <section>
+        <label for="validate">
+          <input id="validate" type="checkbox" />
+          Validate invites by default
+        </label>
+      </section>
+
+      <section>
+        <label for="requestDelayMs">Validation delay (ms between Discord API calls)</label>
+        <input id="requestDelayMs" type="number" min="200" max="5000" step="100" />
+        <p class="hint">Discord rate-limits unauthenticated calls. 800ms is a safe default.</p>
+      </section>
+
+      <section>
+        <label for="domainBlacklist">Domain blacklist (one per line)</label>
+        <textarea id="domainBlacklist" rows="6" placeholder="example.com&#10;spamsite.net"></textarea>
+      </section>
+
+      <section>
+        <label for="deepSearch">
+          <input id="deepSearch" type="checkbox" />
+          Deep search by default (expand keyword into many query variations)
+        </label>
+      </section>
+
+      <section>
+        <label for="deepPagesPerQuery">Pages per expanded query</label>
+        <input id="deepPagesPerQuery" type="number" min="1" max="5" />
+        <p class="hint">Deep search is capped at 5 pages per query. Default 5 — lower it if Google rate-limits you.</p>
+      </section>
+
+      <section>
+        <label for="searchPrefixes">Query prefixes (one per line)</label>
+        <textarea id="searchPrefixes" rows="6" placeholder="discord.gg&#10;discord.com/servers&#10;disboard.org"></textarea>
+        <p class="hint">Each prefix is combined with your keyword to build a Google query.</p>
+      </section>
+
+      <section>
+        <label for="searchSites">Site filters (one per line, blank line = no filter)</label>
+        <textarea id="searchSites" rows="6" placeholder="(blank)&#10;youtube.com&#10;reddit.com&#10;medium.com"></textarea>
+        <p class="hint">Each query is repeated with each site:filter. Use a blank line to also run with no filter.</p>
+      </section>
+
+      <section>
+        <label for="exportFormat">Default export format</label>
+        <select id="exportFormat">
+          <option value="csv">CSV</option>
+          <option value="json">JSON</option>
+        </select>
+      </section>
+
+      <button id="save" class="primary">Save</button>
+      <span id="saved" class="saved" hidden>Saved</span>
+    </main>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

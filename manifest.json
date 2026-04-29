@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Discord Community Finder",
+  "version": "0.1.0",
+  "description": "Discover public Discord communities by keyword. Scans Google results for Discord invites, validates them, and shows a rich dashboard.",
+  "action": {
+    "default_title": "Discord Community Finder"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background/background.js",
+    "type": "module"
+  },
+  "options_page": "options/options.html",
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "alarms",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://www.google.com/*",
+    "https://google.com/*",
+    "https://discord.com/*",
+    "https://discord.gg/*",
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["dashboard/dashboard.html"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

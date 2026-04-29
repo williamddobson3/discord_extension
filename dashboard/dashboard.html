@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Discord Community Finder — Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <h1>Discord Community Finder</h1>
+        <span class="tag">Dashboard</span>
+      </div>
+      <div class="header-actions">
+        <button id="open-options" class="ghost">Settings</button>
+      </div>
+    </header>
+
+    <main>
+      <aside>
+        <h2>Searches</h2>
+        <ul id="search-list" class="search-list"></ul>
+      </aside>
+
+      <section class="content">
+        <div id="search-meta" class="search-meta"></div>
+
+        <div class="toolbar">
+          <input id="filter-text" type="text" placeholder="Filter by keyword, server, domain…" />
+          <select id="filter-status">
+            <option value="">All statuses</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="detected">Detected</option>
+            <option value="unknown">Unknown</option>
+          </select>
+          <select id="sort">
+            <option value="members">Sort: Members</option>
+            <option value="online">Sort: Online</option>
+            <option value="found">Sort: Found</option>
+            <option value="domain">Sort: Domain</option>
+          </select>
+          <div class="spacer"></div>
+          <button id="dedupe-server" title="If multiple invites point to the same Discord server, keep only the best one">Dedupe by server</button>
+          <button id="export-csv">Export CSV</button>
+          <button id="export-json">Export JSON</button>
+          <button id="delete-search" class="danger ghost">Delete</button>
+        </div>
+
+        <div id="results" class="results"></div>
+        <div id="empty" class="empty" hidden>No results.</div>
+      </section>
+    </main>
+
+    <script src="dashboard.js" type="module"></script>
+  </body>
+</html>

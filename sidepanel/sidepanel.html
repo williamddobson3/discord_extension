@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Discord Community Finder</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Discord Finder</h1>
+      <button id="open-dashboard" class="link-btn" title="Open full dashboard">Dashboard</button>
+    </header>
+
+    <section class="search">
+      <label for="keyword">Keyword</label>
+      <input id="keyword" type="text" placeholder="e.g. AI automation, indie game devs" autocomplete="off" />
+
+      <div class="row">
+        <label for="pages">Pages</label>
+        <select id="pages">
+          <option value="1">1</option>
+          <option value="3">1–3</option>
+          <option value="5">1–5</option>
+          <option value="10" selected>1–10</option>
+        </select>
+
+        <label for="validate" class="inline">
+          <input type="checkbox" id="validate" checked />
+          Validate
+        </label>
+      </div>
+
+      <div class="row">
+        <label for="deep" class="inline">
+          <input type="checkbox" id="deep" checked />
+          Deep search (expand variations)
+        </label>
+      </div>
+
+      <button id="start" class="primary">Start Search</button>
+      <button id="stop" class="danger" hidden>Stop</button>
+    </section>
+
+    <section id="status" class="status" hidden>
+      <div class="status-row">
+        <span id="status-text">Idle</span>
+        <span id="status-counts"></span>
+      </div>
+      <progress id="progress" value="0" max="100"></progress>
+    </section>
+
+    <section class="live">
+      <div class="live-head">
+        <h2>Live results</h2>
+        <span id="live-count" class="count">0</span>
+      </div>
+      <div id="live-list" class="live-list"></div>
+    </section>
+
+    <section class="recent">
+      <h2>Recent searches</h2>
+      <ul id="recent-list" class="recent-list"></ul>
+    </section>
+
+    <script src="sidepanel.js" type="module"></script>
+  </body>
+</html>
